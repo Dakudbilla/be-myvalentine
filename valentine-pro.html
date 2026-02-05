@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine? 💕</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            --gradient-4: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+            --pink-primary: #ff6b9d;
+            --pink-light: #ffb6c1;
+            --pink-dark: #c44569;
+            --purple: #8a2be2;
+            --gold: #ffd700;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0f0c29;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated background particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.4;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0);
+                opacity: 0.4;
+            }
+            50% {
+                transform: translateY(-100px) translateX(50px);
+                opacity: 0.8;
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* ============ SENDER PAGE ============ */
+        .sender-page {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(30px);
+            border-radius: 40px;
+            padding: 70px 60px;
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.5),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+            width: 100%;
+            max-width: 600px;
+            animation: fadeInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            border: 2px solid rgba(255, 255, 255, 0.08);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .sender-page h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ff6b9d 0%, #c44569 50%, #ff1493 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            margin-bottom: 16px;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                filter: drop-shadow(0 0 20px rgba(255, 107, 157, 0.6));
+            }
+            50% {
+                filter: drop-shadow(0 0 40px rgba(255, 107, 157, 0.9));
+            }
+        }
+
+        .subtitle {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.2rem;
+            font-weight: 300;
+            margin-bottom: 50px;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group {
+            margin-bottom: 28px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 10px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            font-size: 1.1rem;
+            font-family: 'Poppins', sans-serif;
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--pink-primary);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 30px rgba(255, 107, 157, 0.3);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+            line-height: 1.6;
+        }
+
+        .char-counter {
+            text-align: right;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 6px;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 18px 40px;
+            background: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%);
+            border: none;
+            border-radius: 16px;
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 40px rgba(255, 107, 157, 0.4);
+            margin-top: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 50px rgba(255, 107, 157, 0.6);
+        }
+
+        .link-result {
+            display: none;
+            margin-top: 40px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 2px dashed rgba(255, 107, 157, 0.3);
+        }
+
+        .link-result.show {
+            display: block;
+            animation: slideDown 0.5s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .link-box {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .link-box input {
+            flex: 1;
+            padding: 14px 18px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-family: monospace;
+            background: rgba(255, 255, 255, 0.08);
+            color: white;
+        }
+
+        .btn-copy {
+            padding: 14px 28px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .btn-copy:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-copy.copied {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+        }
+
+        .share-buttons {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .share-btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .share-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .share-whatsapp {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            color: white;
+        }
+
+        .share-sms {
+            background: linear-gradient(135deg, #007AFF 0%, #0051D5 100%);
+            color: white;
+        }
+
+        .share-email {
+            background: linear-gradient(135deg, #EA4335 0%, #C5221F 100%);
+            color: white;
+        }
+
+        /* ============ ENVELOPE VIEW ============ */
+        .envelope-view {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            perspective: 1000px;
+        }
+
+        .envelope-view.active {
+            display: block;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .envelope-scene {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* 3D Envelope */
+        .envelope-3d {
+            position: relative;
+            width: 500px;
+            height: 350px;
+            margin: 80px auto 40px;
+            transform-style: preserve-3d;
+            transition: transform 0.6s ease;
+        }
+
+        .envelope-3d:hover {
+            transform: scale(1.02);
+        }
+
+        .envelope-svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 40px 80px rgba(0, 0, 0, 0.4));
+        }
+
+        .envelope-lines {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 70%;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            z-index: 1;
+        }
+
+        .letter-to-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--pink-dark);
+            text-align: center;
+            margin-bottom: 10px;
+            letter-spacing: -0.02em;
+        }
+
+        .letter-from-name {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: var(--purple);
+            text-align: center;
+            opacity: 0.8;
+        }
+
+        /* Envelope Flap with 3D effect */
+        .envelope-flap-svg {
+            transform-origin: 250px 0px;
+            transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .envelope-3d.opening .envelope-flap-svg {
+            transform: rotateX(-180deg);
+        }
+
+        /* Wax Seal - 3D effect - positioned on flap, not covering text */
+        .wax-seal-wrapper {
+            position: absolute;
+            top: 23%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 20;
+        }
+
+        .wax-seal {
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle at 30% 30%, #ff6b9d 0%, #c44569 50%, #8b2f4a 100%);
+            border-radius: 50%;
+            box-shadow: 
+                0 10px 30px rgba(139, 47, 74, 0.6),
+                inset 0 5px 15px rgba(255, 255, 255, 0.3),
+                0 0 60px rgba(255, 107, 157, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            animation: sealPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes sealPulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 
+                    0 10px 30px rgba(139, 47, 74, 0.6),
+                    inset 0 5px 15px rgba(255, 255, 255, 0.3),
+                    0 0 60px rgba(255, 107, 157, 0.4);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 
+                    0 15px 40px rgba(139, 47, 74, 0.8),
+                    inset 0 5px 15px rgba(255, 255, 255, 0.4),
+                    0 0 80px rgba(255, 107, 157, 0.6);
+            }
+        }
+
+        .wax-seal:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .wax-seal::before {
+            content: '💕';
+            font-size: 3rem;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+            animation: heartBeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+        }
+
+        .wax-seal.breaking {
+            animation: sealBreak 0.8s ease-out forwards;
+        }
+
+        @keyframes sealBreak {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.3) rotate(10deg);
+                opacity: 0.6;
+            }
+            100% {
+                transform: scale(0) rotate(180deg);
+                opacity: 0;
+            }
+        }
+
+        /* Animated arrow */
+        .arrow-pointer {
+            position: absolute;
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 3rem;
+            animation: arrowBounce 1.5s ease-in-out infinite;
+            filter: drop-shadow(0 4px 8px rgba(255, 107, 157, 0.4));
+        }
+
+        @keyframes arrowBounce {
+            0%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            50% {
+                transform: translateX(-50%) translateY(-20px);
+            }
+        }
+
+        .instruction-text {
+            margin-top: 50px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            background: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: textGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes textGlow {
+            0%, 100% {
+                opacity: 0.8;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        /* ============ PROPOSAL VIEW ============ */
+        .proposal-view {
+            display: none;
+            padding: 20px;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .proposal-view.active {
+            display: block;
+            animation: unfoldLetter 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes unfoldLetter {
+            from {
+                opacity: 0;
+                transform: scale(0.8) rotateX(-20deg);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) rotateX(0);
+            }
+        }
+
+        .letter-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+            backdrop-filter: blur(30px);
+            border-radius: 32px;
+            padding: 60px 50px;
+            box-shadow: 
+                0 40px 100px rgba(0, 0, 0, 0.5),
+                inset 0 0 0 2px rgba(255, 255, 255, 0.1);
+            position: relative;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .letter-card::before {
+            content: '';
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            right: 30px;
+            bottom: 30px;
+            border: 2px dashed rgba(255, 107, 157, 0.2);
+            border-radius: 20px;
+            pointer-events: none;
+        }
+
+        .letter-header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .letter-from-small {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 300;
+            margin-bottom: 12px;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .letter-to-big {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, #ff6b9d 0%, #ffb6c1 50%, #ff1493 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 900;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 30px rgba(255, 107, 157, 0.5));
+        }
+
+        .proposal-message {
+            text-align: center;
+            font-size: 1.8rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 50px;
+            position: relative;
+            z-index: 1;
+            font-weight: 300;
+            letter-spacing: 0.3px;
+        }
+
+        .response-buttons {
+            display: flex;
+            gap: 24px;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+            flex-wrap: wrap;
+        }
+
+        .btn-yes {
+            position: relative;
+            padding: 22px 60px;
+            background: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%);
+            border: none;
+            border-radius: 20px;
+            color: white;
+            font-size: 1.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 
+                0 15px 40px rgba(255, 107, 157, 0.5),
+                0 0 0 4px rgba(255, 107, 157, 0.2);
+            animation: yesButtonPulse 2s ease-in-out infinite;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .btn-yes::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+            animation: shimmer 3s linear infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                transform: translate(-50%, -50%) scale(0);
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translate(50%, 50%) scale(1);
+                opacity: 0;
+            }
+        }
+
+        @keyframes yesButtonPulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.1) !important;
+            box-shadow: 
+                0 20px 60px rgba(255, 107, 157, 0.7),
+                0 0 0 6px rgba(255, 107, 157, 0.3);
+        }
+
+        /* Floating hearts around Yes button */
+        .hearts-orbit {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 250px;
+            height: 250px;
+            pointer-events: none;
+        }
+
+        .orbit-heart {
+            position: absolute;
+            font-size: 2rem;
+            animation: orbitFloat 4s ease-in-out infinite;
+        }
+
+        .orbit-heart:nth-child(1) {
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            animation-delay: 0s;
+        }
+
+        .orbit-heart:nth-child(2) {
+            top: 20%;
+            right: 0;
+            animation-delay: 0.7s;
+        }
+
+        .orbit-heart:nth-child(3) {
+            bottom: 20%;
+            right: 0;
+            animation-delay: 1.4s;
+        }
+
+        .orbit-heart:nth-child(4) {
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            animation-delay: 2.1s;
+        }
+
+        .orbit-heart:nth-child(5) {
+            bottom: 20%;
+            left: 0;
+            animation-delay: 2.8s;
+        }
+
+        .orbit-heart:nth-child(6) {
+            top: 20%;
+            left: 0;
+            animation-delay: 3.5s;
+        }
+
+        @keyframes orbitFloat {
+            0%, 100% {
+                transform: translateY(0) scale(1);
+                opacity: 0.8;
+            }
+            50% {
+                transform: translateY(-20px) scale(1.2);
+                opacity: 1;
+            }
+        }
+
+        .btn-no {
+            padding: 18px 48px;
+            background: linear-gradient(135deg, #6c5b7b 0%, #4a3f52 100%);
+            border: none;
+            border-radius: 16px;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.4rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(108, 91, 123, 0.4);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .btn-no:hover {
+            transform: scale(1.05);
+        }
+
+        /* ============ SUCCESS MODAL ============ */
+        .success-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .success-modal.show {
+            display: flex;
+        }
+
+        .success-card {
+            text-align: center;
+            padding: 70px 60px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+            backdrop-filter: blur(30px);
+            border-radius: 32px;
+            box-shadow: 
+                0 40px 100px rgba(0, 0, 0, 0.6),
+                inset 0 0 0 2px rgba(255, 255, 255, 0.1);
+            max-width: 600px;
+            animation: successPop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @keyframes successPop {
+            from {
+                transform: scale(0.5) rotate(-10deg);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1) rotate(0);
+                opacity: 1;
+            }
+        }
+
+        .success-emoji {
+            font-size: 7rem;
+            margin-bottom: 30px;
+            animation: emojiCelebrate 1s ease-in-out infinite;
+        }
+
+        @keyframes emojiCelebrate {
+            0%, 100% {
+                transform: scale(1) rotate(-5deg);
+            }
+            50% {
+                transform: scale(1.2) rotate(5deg);
+            }
+        }
+
+        .success-card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            background: linear-gradient(135deg, #ff6b9d 0%, #ffb6c1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            font-weight: 900;
+        }
+
+        .success-card p {
+            font-size: 1.4rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .success-actions {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-secondary {
+            padding: 14px 32px;
+            background: transparent;
+            border: 2px solid var(--pink-primary);
+            border-radius: 12px;
+            color: var(--pink-primary);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: var(--pink-primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* ============ EMOJI RAIN ============ */
+        .emoji-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+            overflow: hidden;
+        }
+
+        .rising-emoji {
+            position: absolute;
+            font-size: 2.5rem;
+            animation: riseUp 5s linear forwards;
+            opacity: 0;
+        }
+
+        @keyframes riseUp {
+            0% {
+                bottom: -50px;
+                opacity: 1;
+                transform: translateX(0) rotate(0deg);
+            }
+            100% {
+                bottom: 110vh;
+                opacity: 0;
+                transform: translateX(var(--drift)) rotate(var(--rotation));
+            }
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 768px) {
+            .sender-page {
+                padding: 50px 30px;
+            }
+
+            .sender-page h1 {
+                font-size: 2.5rem;
+            }
+
+            .envelope-3d {
+                width: 90vw;
+                height: calc(90vw * 0.7);
+                max-width: 400px;
+                max-height: 280px;
+                margin: 60px auto 30px;
+            }
+
+            .wax-seal {
+                width: 80px;
+                height: 80px;
+            }
+
+            .wax-seal::before {
+                font-size: 2.2rem;
+            }
+
+            .letter-to-name {
+                font-size: 1.8rem;
+            }
+
+            .letter-from-name {
+                font-size: 1.4rem;
+            }
+
+            .arrow-pointer {
+                font-size: 2.5rem;
+                top: -80px;
+            }
+
+            .instruction-text {
+                font-size: 1.5rem;
+                margin-top: 30px;
+            }
+
+            .letter-card {
+                padding: 40px 30px;
+            }
+
+            .letter-to-big {
+                font-size: 2.5rem;
+            }
+
+            .proposal-message {
+                font-size: 1.4rem;
+            }
+
+            .response-buttons {
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .btn-yes {
+                width: 100%;
+                padding: 18px 40px;
+                font-size: 1.5rem;
+            }
+
+            .btn-no {
+                width: 100%;
+            }
+
+            .success-card {
+                padding: 50px 30px;
+                margin: 20px;
+            }
+
+            .success-card h2 {
+                font-size: 2.2rem;
+            }
+
+            .share-buttons {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Particles Background -->
+    <div class="particles" id="particles"></div>
+
+    <div class="container">
+        <!-- ============ SENDER PAGE ============ -->
+        <div id="senderPage" class="sender-page">
+            <h1>Create Magic 💕</h1>
+            <p class="subtitle">Send a romantic proposal they'll never forget</p>
+            
+            <form id="createForm">
+                <div class="form-group">
+                    <label for="fromName">Your Name</label>
+                    <input type="text" id="fromName" placeholder="Enter your name" maxlength="50" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="toName">Their Name</label>
+                    <input type="text" id="toName" placeholder="Their special name" maxlength="50" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customMessage">Your Personal Message (Optional)</label>
+                    <textarea id="customMessage" placeholder="Pour your heart out..."></textarea>
+                    <div class="char-counter"><span id="charCount">0</span>/200</div>
+                </div>
+                
+                <button type="submit" class="btn-primary">Create Valentine Link ✨</button>
+            </form>
+            
+            <div id="linkResult" class="link-result">
+                <div class="link-box">
+                    <input type="text" id="generatedLink" readonly>
+                    <button class="btn-copy" id="copyBtn">Copy</button>
+                </div>
+                <div class="share-buttons">
+                    <button class="share-btn share-whatsapp" id="shareWhatsApp">
+                        📱 WhatsApp
+                    </button>
+                    <button class="share-btn share-sms" id="shareSMS">
+                        💬 SMS
+                    </button>
+                    <button class="share-btn share-email" id="shareEmail">
+                        ✉️ Email
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ ENVELOPE VIEW ============ -->
+        <div id="envelopeView" class="envelope-view">
+            <div class="envelope-scene">
+                <div class="arrow-pointer">👇</div>
+                <div class="envelope-3d" id="envelope3d">
+                    <!-- SVG Envelope -->
+                    <svg class="envelope-svg" viewBox="0 0 500 350" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Envelope body -->
+                        <rect x="0" y="0" width="500" height="350" rx="16" fill="url(#envelopeGradient)" stroke="rgba(255, 107, 157, 0.3)" stroke-width="3"/>
+                        
+                        <!-- Inner border -->
+                        <rect x="15" y="15" width="470" height="320" rx="12" fill="none" stroke="rgba(255, 107, 157, 0.15)" stroke-width="2" stroke-dasharray="8,8"/>
+                        
+                        <!-- Envelope flap -->
+                        <g class="envelope-flap-svg">
+                            <polygon points="0,0 500,0 250,175" fill="url(#flapGradient)" stroke="rgba(255, 107, 157, 0.3)" stroke-width="3"/>
+                        </g>
+                        
+                        <!-- Gradients -->
+                        <defs>
+                            <linearGradient id="envelopeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#fff8f0;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#ffe8d6;stop-opacity:1" />
+                            </linearGradient>
+                            <linearGradient id="flapGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#ffe8d6;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#ffd5c8;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    
+                    <!-- Names on envelope -->
+                    <div class="envelope-lines">
+                        <div class="letter-to-name">To: <span id="recipientName"></span></div>
+                        <div class="letter-from-name">From: <span id="senderName"></span></div>
+                    </div>
+                    
+                    <!-- Wax seal on top of flap -->
+                    <div class="wax-seal-wrapper" id="sealWrapper">
+                        <div class="wax-seal" id="waxSeal"></div>
+                    </div>
+                </div>
+            </div>
+            <p class="instruction-text">Click the seal to open your message</p>
+        </div>
+
+        <!-- ============ PROPOSAL VIEW ============ -->
+        <div id="proposalView" class="proposal-view">
+            <div class="letter-card">
+                <div class="letter-header">
+                    <p class="letter-from-small">From <span id="senderName2"></span></p>
+                    <h1 class="letter-to-big"><span id="recipientName2"></span>,</h1>
+                </div>
+                <div class="proposal-message" id="proposalMessage">
+                    Will you be my Valentine?
+                </div>
+                <div class="response-buttons">
+                    <button class="btn-yes" id="yesBtn">
+                        Yes! 💕
+                        <div class="hearts-orbit">
+                            <span class="orbit-heart">❤️</span>
+                            <span class="orbit-heart">💕</span>
+                            <span class="orbit-heart">💖</span>
+                            <span class="orbit-heart">😍</span>
+                            <span class="orbit-heart">🥰</span>
+                            <span class="orbit-heart">💘</span>
+                        </div>
+                    </button>
+                    <button class="btn-no" id="noBtn">No 🌑</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ SUCCESS MODAL ============ -->
+    <div id="successModal" class="success-modal">
+        <div class="success-card">
+            <div class="success-emoji">💕</div>
+            <h2 id="successTitle"></h2>
+            <p id="successText"></p>
+            <div class="success-actions">
+                <button class="btn-primary" onclick="window.location.href=window.location.pathname">Create Your Own</button>
+                <button class="btn-secondary" onclick="document.getElementById('successModal').classList.remove('show')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ EMOJI RAIN ============ -->
+    <div id="emojiContainer" class="emoji-container"></div>
+
+    <script>
+        // ============ PARTICLES BACKGROUND ============
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        // ============ SENDER PAGE LOGIC ============
+        const customMessage = document.getElementById('customMessage');
+        const charCount = document.getElementById('charCount');
+        
+        customMessage.addEventListener('input', () => {
+            const length = customMessage.value.length;
+            charCount.textContent = length;
+            if (length > 200) {
+                customMessage.value = customMessage.value.substring(0, 200);
+                charCount.textContent = '200';
+            }
+        });
+
+        const createForm = document.getElementById('createForm');
+        const linkResult = document.getElementById('linkResult');
+        const generatedLink = document.getElementById('generatedLink');
+
+        createForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const fromName = document.getElementById('fromName').value.trim();
+            const toName = document.getElementById('toName').value.trim();
+            const message = customMessage.value.trim() || 'Will you be my Valentine?';
+            
+            const params = new URLSearchParams({
+                from: fromName,
+                to: toName,
+                msg: message
+            });
+            
+            const url = `${window.location.origin}${window.location.pathname}#${params.toString()}`;
+            generatedLink.value = url;
+            linkResult.classList.add('show');
+            
+            linkResult.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+
+        // Copy button
+        const copyBtn = document.getElementById('copyBtn');
+        copyBtn.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(generatedLink.value);
+                copyBtn.textContent = 'Copied! ✓';
+                copyBtn.classList.add('copied');
+                setTimeout(() => {
+                    copyBtn.textContent = 'Copy';
+                    copyBtn.classList.remove('copied');
+                }, 2000);
+            } catch (err) {
+                generatedLink.select();
+                document.execCommand('copy');
+                copyBtn.textContent = 'Copied! ✓';
+            }
+        });
+
+        // Share buttons
+        document.getElementById('shareWhatsApp').addEventListener('click', () => {
+            const text = `You've received a special Valentine's message! 💕 ${generatedLink.value}`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+        });
+
+        document.getElementById('shareSMS').addEventListener('click', () => {
+            const text = `You've received a special Valentine's message! 💕 ${generatedLink.value}`;
+            window.location.href = `sms:?body=${encodeURIComponent(text)}`;
+        });
+
+        document.getElementById('shareEmail').addEventListener('click', () => {
+            const subject = 'You have a Valentine message! 💕';
+            const body = `You've received a special Valentine's message!\n\n${generatedLink.value}`;
+            window.location.href = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        });
+
+        // ============ URL PARSING & VIEW SWITCHING ============
+        function parseURLParams() {
+            const hash = window.location.hash.substring(1);
+            if (!hash) {
+                document.getElementById('senderPage').style.display = 'block';
+                return null;
+            }
+            
+            const params = new URLSearchParams(hash);
+            const fromName = params.get('from') || 'Someone special';
+            const toName = params.get('to') || 'You';
+            const message = params.get('msg') || 'Will you be my Valentine?';
+            
+            document.getElementById('senderPage').style.display = 'none';
+            document.getElementById('envelopeView').classList.add('active');
+            
+            return { fromName, toName, message };
+        }
+
+        const valentineData = parseURLParams();
+        
+        if (valentineData) {
+            document.getElementById('recipientName').textContent = valentineData.toName;
+            document.getElementById('senderName').textContent = valentineData.fromName;
+            document.getElementById('recipientName2').textContent = valentineData.toName;
+            document.getElementById('senderName2').textContent = valentineData.fromName;
+            document.getElementById('proposalMessage').textContent = valentineData.message;
+            
+            // ============ ENVELOPE OPENING ============
+            const waxSeal = document.getElementById('waxSeal');
+            const envelope3d = document.getElementById('envelope3d');
+            const envelopeView = document.getElementById('envelopeView');
+            const proposalView = document.getElementById('proposalView');
+            const envelopeFlap = document.querySelector('.envelope-flap-svg');
+            
+            waxSeal.addEventListener('click', () => {
+                waxSeal.classList.add('breaking');
+                envelope3d.classList.add('opening');
+                
+                // Animate SVG flap
+                if (envelopeFlap) {
+                    envelopeFlap.style.transformOrigin = 'center top';
+                    envelopeFlap.style.transition = 'transform 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
+                    envelopeFlap.style.transform = 'rotateX(-180deg)';
+                }
+                
+                setTimeout(() => {
+                    envelopeView.classList.remove('active');
+                    proposalView.classList.add('active');
+                }, 1500);
+            });
+            
+            // ============ NO BUTTON EVASION ============
+            const noBtn = document.getElementById('noBtn');
+            let dodgeCount = 0;
+            
+            function dodgeButton() {
+                dodgeCount++;
+                
+                const container = proposalView.getBoundingClientRect();
+                const btnRect = noBtn.getBoundingClientRect();
+                
+                const maxX = container.width - btnRect.width - 40;
+                const maxY = container.height - btnRect.height - 40;
+                
+                const randomX = Math.random() * maxX;
+                const randomY = Math.random() * maxY;
+                
+                noBtn.style.position = 'absolute';
+                noBtn.style.left = randomX + 'px';
+                noBtn.style.top = randomY + 'px';
+                noBtn.style.transition = 'all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
+                
+                const newOpacity = Math.max(0.1, 1 - (dodgeCount * 0.12));
+                const newScale = Math.max(0.3, 1 - (dodgeCount * 0.08));
+                noBtn.style.opacity = newOpacity;
+                noBtn.style.transform = `scale(${newScale})`;
+                
+                if (dodgeCount >= 10) {
+                    noBtn.style.display = 'none';
+                }
+            }
+            
+            noBtn.addEventListener('mouseenter', dodgeButton);
+            noBtn.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                dodgeButton();
+            });
+            
+            // ============ YES BUTTON CELEBRATION ============
+            const yesBtn = document.getElementById('yesBtn');
+            yesBtn.addEventListener('click', () => {
+                yesBtn.disabled = true;
+                noBtn.disabled = true;
+                yesBtn.style.transform = 'scale(1.15)';
+                
+                triggerConfetti();
+                startEmojiRain();
+                
+                setTimeout(() => {
+                    document.getElementById('successTitle').textContent = `${valentineData.toName} said YES!`;
+                    document.getElementById('successText').textContent = `${valentineData.fromName} will be so happy! 💖`;
+                    document.getElementById('successModal').classList.add('show');
+                }, 3000);
+            });
+        }
+
+        // ============ CONFETTI ============
+        function triggerConfetti() {
+            const duration = 5 * 1000;
+            const animationEnd = Date.now() + duration;
+            const defaults = { 
+                startVelocity: 30, 
+                spread: 360, 
+                ticks: 60, 
+                zIndex: 999,
+                colors: ['#ff6b9d', '#c44569', '#ffc7d8', '#ffd700', '#ffffff', '#ff1493', '#ffb6c1']
+            };
+
+            function randomInRange(min, max) {
+                return Math.random() * (max - min) + min;
+            }
+
+            const interval = setInterval(function() {
+                const timeLeft = animationEnd - Date.now();
+
+                if (timeLeft <= 0) {
+                    return clearInterval(interval);
+                }
+
+                const particleCount = 70 * (timeLeft / duration);
+                
+                confetti({
+                    ...defaults,
+                    particleCount,
+                    origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 }
+                });
+                confetti({
+                    ...defaults,
+                    particleCount,
+                    origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 }
+                });
+            }, 200);
+        }
+
+        // ============ EMOJI RAIN ============
+        function startEmojiRain() {
+            const container = document.getElementById('emojiContainer');
+            const emojis = ['💕', '❤️', '😍', '💖', '🥰', '💘', '💝', '💗', '💓', '💞', '🌹', '💐'];
+            const duration = 6000;
+            const spawnRate = 80;
+            
+            let elapsed = 0;
+            const interval = setInterval(() => {
+                if (elapsed >= duration) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        container.innerHTML = '';
+                    }, 5000);
+                    return;
+                }
+                
+                for (let i = 0; i < 3; i++) {
+                    const emoji = document.createElement('div');
+                    emoji.className = 'rising-emoji';
+                    emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    emoji.style.left = Math.random() * 100 + '%';
+                    emoji.style.fontSize = (1.5 + Math.random() * 2) + 'rem';
+                    emoji.style.setProperty('--drift', (Math.random() * 150 - 75) + 'px');
+                    emoji.style.setProperty('--rotation', (Math.random() * 720 - 360) + 'deg');
+                    emoji.style.animationDuration = (3 + Math.random() * 2) + 's';
+                    container.appendChild(emoji);
+                }
+                
+                elapsed += spawnRate;
+            }, spawnRate);
+        }
+    </script>
+</body>
+</html>
